@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <title>Valentine</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&family=Permanent+Marker&display=swap');
+
+    :root{
+      --pink1:#ffd6e7;
+      --pink2:#fff0f5;
+      --accent:#ff4da6;
+      --card:#fffaf0;
+      --text:#c2185b;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: 'Indie Flower', cursive;
+      background: radial-gradient(circle at 10% 10%, #fff6fb 0%, var(--pink1) 30%, var(--pink2) 100%);
+      /* overflow hidden removed so page can scroll */
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:920px;
+      text-align:center;
+      position:relative;
+      z-index:2;
+      /* allow internal scrolling if content taller than viewport */
+      max-height: calc(100vh - 60px);
+      overflow:auto;
+      padding:12px;
+      box-sizing:border-box;
+    }
+
+    h1{
+      font-family: 'Permanent Marker', cursive;
+      color:var(--accent);
+      font-size:2.2rem;
+      margin:6px 0 12px 0;
+      text-shadow: 0 2px 0 rgba(255,255,255,0.6);
+    }
+
+    .btns{
+      margin-bottom:18px;
+      position:relative;
+      z-index:5; /* keep buttons above stickers */
+    }
+
+    button{
+      margin:8px;
+      padding:12px 26px;
+      font-size:1.05rem;
+      border-radius:14px;
+      border:2px solid rgba(255,255,255,0.6);
+      background:linear-gradient(180deg,var(--accent),#ff85c1);
+      color:white;
+      cursor:pointer;
+      box-shadow: 0 6px 18px rgba(198,0,102,0.12);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    button:hover{ transform:translateY(-4px) scale(1.02); box-shadow:0 10px 26px rgba(198,0,102,0.18); }
+
+    .card{
+      margin:0 auto;
+      background:var(--card);
+      padding:22px;
+      border-radius:18px;
+      border:3px dashed #ffb3d9;
+      max-width:760px;
+      box-shadow: 0 12px 40px rgba(200,0,100,0.08);
+      display:block;
+    }
+
+    .photo{
+      width:320px;
+      max-width:86%;
+      border-radius:16px;
+      display:block;
+      margin:8px auto 14px auto;
+      box-shadow: 0 8px 30px rgba(198,0,102,0.08);
+      transform:rotate(-1deg);
+      border:6px solid rgba(255,255,255,0.6);
+    }
+
+    .letter{
+      font-size:1.15rem;
+      color:var(--text);
+      line-height:1.6;
+      white-space:pre-wrap;
+      text-align:left;
+      max-width:680px;
+      margin:0 auto;
+      padding:12px 18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,240,245,0.6));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .letter .inner{
+      display:inline-block;
+      width:0;
+      overflow:hidden;
+      white-space:pre-wrap;
+      animation: reveal 8s steps(120) 0.8s forwards;
+    }
+    @keyframes reveal { to { width:100%; } }
+
+    .hidden { display: none; }
+
+    /* Floating hearts */
+    .floating-heart{
+      position:fixed;
+      font-size:22px;
+      pointer-events:none;
+      animation: floatUp 6s linear forwards;
+      z-index:3;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.9); opacity:1; }
+      40% { transform: translateY(-180px) scale(1.05); opacity:0.95; }
+      100% { transform: translateY(-700px) scale(1.1); opacity:0; }
+    }
+
+    /* Stickers: lower z-index so they don't block interaction */
+    .sticker{
+      position:fixed;
+      width:64px;
+      z-index:1;
+      opacity:0.95;
+      transform-origin:center;
+      animation: stickerFloat 4s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .sticker.s1{ top:18px; left:18px; transform:rotate(-8deg); animation-delay:0s; }
+    .sticker.s2{ top:60px; right:28px; transform:rotate(6deg); animation-delay:.6s; }
+    .sticker.s3{ bottom:40px; left:30px; transform:rotate(-12deg); animation-delay:1.2s; }
+    @keyframes stickerFloat {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position:fixed;
+      width:10px;
+      height:14px;
+      z-index:4;
+      opacity:0.95;
+      pointer-events:none;
+      transform-origin:center;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(110vh) rotate(720deg); opacity:0; }
+    }
+
+    .noBox{ margin-top:18px; font-size:1.15rem; color:#b00057; }
+
+    @media (max-width:520px){
+      .letter{ font-size:1rem; padding:10px; }
+      h1{ font-size:1.6rem; }
+      button{ padding:10px 18px; font-size:1rem; }
+      .sticker{ width:48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <h1>Will you be my Valentine?</h1>
+
+    <div class="btns">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div id="yesContent" class="card hidden" aria-hidden="true">
+      <img src="zurag.jpg" alt="Valentine photo" class="photo">
+      <div class="letter" aria-live="polite">
+        <span class="inner">
+Hi my love, 💌
+
+Бид хоёр үерхээд 3 дахь Valentine-аа тэмдэглэх гэж бодохоор үнэхээр гоё санагдаж байна. Three years together — цаг хугацаа яаж өнгөрснийг ч анзаараагүй юм шиг.
+
+Бид анх танилцахдаа би чамайг түрүүлж үнссэн тэр мөч одоо ч миний санаанд маш тод байдаг. Maybe it was unexpected, maybe it was bold… гэхдээ тэр үе миний амьдралын хамгийн гоё, хамгийн догдлом мөчүүдийн нэг байсан. Тэр үнсэлтээс хойш миний зүрх чамтай л хамт цохилж эхэлсэн юм шиг санагддаг.
+
+Чамтай хамт байхад everything feels lighter, warmer, more meaningful. Чиний инээмсэглэл, чиний харц, чиний дуу хоолой — бүгд миний хамгийн дуртай зүйлс.
+
+So this year, I want to ask you something simple but very special…
+
+Will you be my Valentine… again, and always?
+
+Чамтай хамт энэ өдрийг төдийгүй ирээдүйн бүх өдрүүдийг тэмдэглэхийг хүсэж байна. You are still my favorite person, my best feeling, my sweetest memory — and my most beautiful future.
+
+Happy early Valentine’s Day, my love 🤍
+
+Always yours,
+Nandin
+        </span>
+      </div>
+    </div>
+
+    <div id="noContent" class="hidden noBox" aria-hidden="true">
+      <div>Dahin oroldono uu?</div>
+      <div style="margin-top:10px;">
+        <button id="retryYes">Yes</button>
+        <button id="retryNo">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stickers (put PNGs in stickers/ folder) -->
+  <img src="stickers/heart.png" class="sticker s1" alt="">
+  <img src="stickers/star.png" class="sticker s2" alt="">
+  <img src="stickers/flower.png" class="sticker s3" alt="">
+
+  <audio id="bgMusic" src="romantic-loop.mp3" loop preload="auto"></audio>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const yesContent = document.getElementById('yesContent');
+    const noContent = document.getElementById('noContent');
+    const retryYes = document.getElementById('retryYes');
+    const retryNo = document.getElementById('retryNo');
+    const bgMusic = document.getElementById('bgMusic');
+    const mainContainer = document.getElementById('mainContainer');
+
+    yesBtn.addEventListener('click', showYes);
+    noBtn.addEventListener('click', showNo);
+    retryYes && retryYes.addEventListener('click', showYes);
+    retryNo && retryNo.addEventListener('click', ()=> alert("I'll keep asking until you say Yes 💕"));
+
+    function showYes(){
+      noContent.classList.add('hidden');
+      noContent.setAttribute('aria-hidden','true');
+      yesContent.classList.remove('hidden');
+      yesContent.setAttribute('aria-hidden','false');
+
+      // restart reveal animation
+      const inner = yesContent.querySelector('.inner');
+      inner.style.animation = 'none';
+      void inner.offsetWidth;
+      inner.style.animation = 'reveal 8s steps(120) 0.8s forwards';
+
+      spawnHearts(14);
+      spawnConfetti(28);
+
+      // scroll card into view if needed
+      yesContent.scrollIntoView({behavior:'smooth', block:'center'});
+
+      try { bgMusic.currentTime = 0; bgMusic.play().catch(()=>{}); } catch(e){}
+    }
+
+    function showNo(){
+      yesContent.classList.add('hidden');
+      yesContent.setAttribute('aria-hidden','true');
+      noContent.classList.remove('hidden');
+      noContent.setAttribute('aria-hidden','false');
+      noContent.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+
+    function spawnHearts(count=8){
+      for(let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className = 'floating-heart';
+        h.innerText = '❤️';
+        const size = 18 + Math.random()*18;
+        h.style.fontSize = size + 'px';
+        h.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+        h.style.top = (window.innerHeight + Math.random()*80) + 'px';
+        h.style.opacity = 0.9 + Math.random()*0.1;
+        h.style.animationDuration = (5 + Math.random()*3) + 's';
+        document.body.appendChild(h);
+        setTimeout(()=> h.remove(), 9000);
+      }
+    }
+
+    function spawnConfetti(count=20){
+      const colors = ['#ff6b9a','#ffd166','#ff9f1c','#9b5de5','#00bbf9','#ff85c1'];
+      for(let i=0;i<count;i++){
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.background = colors[Math.floor(Math.random()*colors.length)];
+        c.style.left = Math.random() * window.innerWidth + 'px';
+        c.style.top = (-20 - Math.random()*80) + 'px';
+        c.style.width = (6 + Math.random()*10) + 'px';
+        c.style.height = (8 + Math.random()*14) + 'px';
+        c.style.borderRadius = (Math.random()>0.6? '2px':'0px');
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        c.style.animationDuration = (2.2 + Math.random()*2.8) + 's';
+        document.body.appendChild(c);
+        setTimeout(()=> c.remove(), 7000);
+      }
+    }
+
+    // periodic small hearts while visible
+    setInterval(()=>{
+      if(!yesContent.classList.contains('hidden')){
+        spawnHearts(2);
+      }
+    }, 2200);
+
+    // keyboard accessibility
+    [yesBtn,noBtn,retryYes,retryNo].forEach(b=>{
+      if(!b) return;
+      b.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') b.click(); });
+    });
+  </script>
+</body>
+</html>
